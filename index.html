@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sorry 😔</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: pink;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.container {
+    max-width: 400px;
+}
+
+h1 {
+    color: white;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.yes {
+    background: white;
+    color: pink;
+    font-weight: bold;
+}
+
+.no {
+    background: #ff4d6d;
+    color: white;
+}
+
+.shake {
+    animation: shake 0.3s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}
+
+.poetry {
+    display: none;
+    color: white;
+    font-size: 18px;
+    line-height: 1.6;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainBox">
+
+    <h1>
+        Sorry 😔 <br>
+        Please forgive me <br>
+        Mujhe maaf kar do 💔
+    </h1>
+
+    <button class="btn yes" onclick="showPoetry()">Forgive ❤️</button>
+    <button class="btn no" id="noBtn" onclick="noClick()">No ❌</button>
+
+</div>
+
+<div class="poetry" id="poetryBox">
+    <p>
+    I concede my inadvertent transgressions, now starkly realized,<br>
+    The magnitude of our camaraderie, once trivialized.<br><br>
+
+    In fleeting jest, I fractured what was profoundly true,<br>
+    Yet never did my intent estrange me from you.<br><br>
+
+    You are not merely a friend, but an anchor to my disarray,<br>
+    An irreplaceable constant I failed to convey.<br><br>
+
+    If absolution still lingers within your grace,<br>
+    Allow me redemption, I shall not this bond misplace.
+    </p>
+</div>
+
+<script>
+let noTexts = [
+    "No ❌",
+    "Please 😭",
+    "Request 🙏",
+    "Just one chance 🥺",
+    "Please forgive me 😔"
+];
+
+let index = 0;
+
+function noClick() {
+    let btn = document.getElementById("noBtn");
+
+    btn.classList.add("shake");
+    setTimeout(() => btn.classList.remove("shake"), 300);
+
+    index = (index + 1) % noTexts.length;
+    btn.innerText = noTexts[index];
+}
+
+function showPoetry() {
+    document.getElementById("mainBox").style.display = "none";
+    document.getElementById("poetryBox").style.display = "block";
+}
+</script>
+
+</body>
+</html>
